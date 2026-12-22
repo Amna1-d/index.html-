@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة خاصة</title>
+    <!-- خطوط عربية فاخرة ومميزة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fdfbf7;
+            --primary: #8c6a43; /* ذهبي عتيق */
+            --secondary: #4a3f35; /* بني دافئ */
+            --accent: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--secondary);
+            font-family: 'Amiri', serif;
+            overflow: hidden; /* لمنع التمرير أثناء شاشة البداية */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: radial-gradient(circle at center, #ffffff 0%, #f4ede1 100%);
+        }
+
+        /* ====== شاشة البداية (الغلاف مثل دعوة الزفاف) ====== */
+        #cover-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #2c241b 0%, #1a1510 100%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #e6d3b3;
+            transition: opacity 1.2s ease, transform 1.2s ease;
+            padding: 20px;
+        }
+
+        #cover-screen.hidden {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        .envelope-border {
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 40px 30px;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .cover-title {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 2.8rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .cover-subtitle {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            opacity: 0.85;
+            margin-bottom: 35px;
+        }
+
+        .open-btn {
+            background: transparent;
+            border: 1.5px solid var(--accent);
+            color: var(--accent);
+            padding: 12px 35px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .open-btn:hover {
+            background: var(--accent);
+            color: #1a1510;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* ====== المحتوى والمراحل ====== */
+        .stage-container {
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .stage {
+            display: none;
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        .stage.active {
+            display: block;
+            animation: fadeInUp 1s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stage-heading {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 2.3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .stage-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            line-height: 2;
+            color: var(--secondary);
+            margin-bottom: 35px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+            margin: 0 auto 25px;
+            opacity: 0.7;
+        }
+
+        .next-btn {
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px 32px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(140, 106, 67, 0.25);
+        }
+
+        .next-btn:hover {
+            background-color: #6d5132;
+            transform: translateY(-2px);
+        }
+
+        /* شاشة النهاية */
+        .end-signature {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-top: 20px;
+        }
+
+        .replay-btn {
+            margin-top: 25px;
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 25px;
+            font-family: 'Tajawal', sans-serif;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .replay-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- البداية: غلاف الدعوة -->
+    <div id="cover-screen">
+        <div class="envelope-border">
+            <h1 class="cover-title">رسالة لكِ</h1>
+            <p class="cover-subtitle">اضغطي لفتح الدعوة</p>
+            <button class="open-btn" onclick="openInvitation()">فتح الرسالة</button>
+        </div>
+    </div>
+
+    <!-- المراحل -->
+    <div class="stage-container">
+        
+        <!-- المرحلة 1 -->
+        <div class="stage" id="stage-1">
+            <h2 class="stage-heading">البداية</h2>
+            <div class="divider"></div>
+            <p class="stage-text">
+                هنا تكتبين الفقرة الأولى أو المقدمة الجميلة التي تريدين أن تبدأ بها القصة أو الرسالة...
+            </p>
+            <button class="next-btn" onclick="goToStage(2)">التالي ←</button>
+        </div>
+
+        <!-- المرحلة 2 -->
+        <div class="stage" id="stage-2">
+            <h2 class="stage-heading">المرحلة الثانية</h2>
+            <div class="divider"></div>
+            <p class="stage-text">
+                هنا تكتبين الجزء الثاني من الكلام، بحيث يظهر بسلاسة وهدوء بعيداً عن الزحام في الشاشة.
+            </p>
+            <button class="next-btn" onclick="goToStage(3)">التالي ←</button>
+        </div>
+
+        <!-- المرحلة 3 (النهاية) -->
+        <div class="stage" id="stage-3">
+            <h2 class="stage-heading">وختاماً</h2>
+            <div class="divider"></div>
+            <p class="stage-text">
+                هذه هي النهاية الجميلة التي تجمع كل المشاعر والدعوات الصادقة.
+            </p>
+            <div class="end-signature">مع كل الود</div>
+            <button class="replay-btn" onclick="restart()">إعادة العرض</button>
+        </div>
+
+    </div>
+
+    <script>
+        function openInvitation() {
+            const cover = document.getElementById('cover-screen');
+            cover.classList.add('hidden');
+            setTimeout(() => {
+                goToStage(1);
+            }, 400);
+        }
+
+        function goToStage(stageNumber) {
+            const stages = document.querySelectorAll('.stage');
+            stages.forEach(s => s.classList.remove('active'));
+            
+            const current = document.getElementById('stage-' + stageNumber);
+            if (current) {
+                current.classList.add('active');
+            }
+        }
+
+        function restart() {
+            const stages = document.querySelectorAll('.stage');
+            stages.forEach(s => s.classList.remove('active'));
+            document.getElementById('cover-screen').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
